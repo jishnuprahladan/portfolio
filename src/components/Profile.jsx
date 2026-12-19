@@ -34,8 +34,6 @@ export function Profile() {
             <div className="h1row">
               <h1>jishnuprahladan</h1>
               <OpenToWork />
-              <a className="btn" href="#apps">View apps</a>
-              <ResumeButton>Resume</ResumeButton>
             </div>
             <ul className="stats">
               <li><b>{APPS.length}</b> projects</li>
@@ -55,8 +53,19 @@ export function Profile() {
               </p>
               <p><a href={CONTACT.linkedin}>linkedin.com/in/jishnuprahladan</a></p>
             </div>
+            <div className="acts">
+              <a className="btn" href="#apps">View apps</a>
+              <ResumeButton>Resume</ResumeButton>
+              <a className="btn" href="#contact">Message</a>
+            </div>
           </div>
         </div>
+
+        <nav className="hl" aria-label="Skill highlights">
+          {HIGHLIGHTS.map(([label, mark, href]) => (
+            <a key={label} href={href}><i><span>{mark}</span></i>{label}</a>
+          ))}
+        </nav>
 
         <div className="stage" ref={stage}>
           <SafeBoundary fallback={<StageFallback />}>
@@ -66,12 +75,6 @@ export function Profile() {
           </SafeBoundary>
         </div>
       </div>
-
-      <nav className="hl" aria-label="Skill highlights">
-        {HIGHLIGHTS.map(([label, mark, href]) => (
-          <a key={label} href={href}><i><span>{mark}</span></i>{label}</a>
-        ))}
-      </nav>
 
       <Modal id="pic" aria-label="Profile picture" open={picOpen} onClose={() => setPicOpen(false)} closeOnAnyClick>
         <div className="bigpic" role="img" aria-label="Jishnu Prahladan" />
