@@ -1,0 +1,96 @@
+/* React version: layout for the 3D hero and the 3D backend orbit. */
+.wrap{max-width:1080px}
+
+/* hero: Instagram profile on the left, 3D phone on the right */
+.intro{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:center;gap:12px}
+.stats li{white-space:nowrap}
+.intro .prof{padding-bottom:8px}
+.stage{position:relative;height:460px}
+.stage canvas{touch-action:pan-y}
+.cap3d{position:absolute;left:50%;bottom:6px;translate:-50% 0;display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:99px;background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(10px);box-shadow:0 0 0 1px var(--line),0 8px 24px -12px rgba(0,0,0,.35);font-size:13px;font-weight:600;white-space:nowrap}
+.cap3d img{width:26px;height:26px;border-radius:7px}
+.cap3d span{color:var(--mute);font-weight:500}
+.stage-fallback{height:100%;display:grid;grid-template-columns:repeat(3,72px);gap:16px;place-content:center}
+.stage-fallback img{width:72px;height:72px;border-radius:18px;box-shadow:0 10px 24px -12px rgba(0,0,0,.4)}
+
+/* backend: 3D orbit beside the hub card */
+.bk{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.orbit{position:relative;min-height:440px;border-radius:22px;overflow:hidden;background:radial-gradient(circle at 50% 45%,#1e1b3a 0%,#0b0b14 70%)}
+.orbit canvas{touch-action:pan-y}
+.orbit-hint{position:absolute;right:14px;bottom:10px;margin:0;font-size:13px;color:#9ca3af;pointer-events:none}
+.olabel{display:flex;align-items:center;gap:6px;padding:4px 9px 4px 4px;border-radius:99px;background:rgba(15,15,25,.82);color:#fff;font:600 13px/1.1 Inter,system-ui,sans-serif;white-space:nowrap;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);pointer-events:none;user-select:none}
+.olabel i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;font-style:normal;font-size:10px;font-weight:800}
+.olabel.core{padding:6px 12px;background:linear-gradient(120deg,#fa7e1e,#d62976 55%,#4f5bd5);font-size:14px}
+.orbit-fallback{height:100%;min-height:440px;display:grid;place-content:center;gap:18px;color:#fff;text-align:center;padding:20px}
+.orbit-fallback .core{font-weight:800;font-size:20px}
+.orbit-fallback .ring{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.orbit-fallback .ring span{padding:6px 12px;border-radius:99px;font-size:13px;font-weight:600}
+.hub{display:flex;flex-direction:column}
+.hublist{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:16px}
+.hublist small{display:block;font-size:13px;color:#9ca3af;font-weight:600;margin-bottom:6px}
+.hn{display:flex;align-items:center;gap:10px;padding:6px 0}
+.hn .nb{width:34px;height:34px;border-radius:10px;font-size:12px}
+.hn b{display:block;font-size:14px;line-height:1.2}
+.hn span:not(.nb){display:block;font-size:13px;color:#9ca3af;line-height:1.25}
+
+@media(hover:none){.orbit-hint{display:none}}
+@media(max-width:900px){
+ .intro{grid-template-columns:minmax(0,1fr)}
+ .stage{height:380px;margin-top:-8px}
+ .bk{grid-template-columns:minmax(0,1fr)}
+ .orbit{min-height:380px}
+}
+@media(max-width:440px){
+ .stage{height:340px}
+ .hublist{grid-template-columns:minmax(0,1fr)}
+}
+
+/* ---- Hiring: open-to-work badge, resume sheet, availability, core skills, hire form ---- */
+.otw{display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5px 10px;border-radius:99px;font-size:13px;font-weight:700;color:#15803d;background:light-dark(#dcfce7,rgba(34,197,94,.14));box-shadow:inset 0 0 0 1px light-dark(#86efac,rgba(34,197,94,.35))}
+.otw i{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.25)}
+:root .otw{color:light-dark(#15803d,#4ade80)}
+.bio .avail{margin-top:6px;padding:8px 12px;border-radius:10px;background:var(--soft);font-size:14px}
+.bio .avail b{color:light-dark(#15803d,#4ade80)}
+.top .btn{min-height:34px;padding:0 13px}
+@media(max-width:520px){.top .hide-sm{display:none}.logo{font-size:17px}}
+
+dialog.rsdlg{max-width:min(440px,calc(100vw - 32px))}
+.rsheet{padding:18px 20px 20px}
+.rsheet header{display:flex;align-items:center;justify-content:space-between}
+.rsheet h3{margin:0;font-size:20px}
+.rsheet .x{border:0;background:none;width:44px;height:44px;margin:-10px -12px -10px 0;font-size:26px;line-height:1;color:inherit;cursor:pointer}
+.rsheet p{margin:2px 0 14px;color:var(--mute);font-size:14px}
+.rsheet ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.rsheet li{display:flex;gap:8px}
+.rdoc{flex:1;display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;border:1px solid var(--line);text-decoration:none;color:inherit}
+.rdoc:hover,.rdl:hover{background:var(--soft)}
+.rdoc i{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--ring);color:#fff;flex:none}
+.rdoc i svg,.rdl svg{width:22px;height:22px}
+.rdoc b{display:block;font-size:15px}
+.rdoc small{color:var(--mute);font-size:13px}
+.rdl{display:grid;place-items:center;width:54px;border-radius:14px;border:1px solid var(--line);color:var(--blue)}
+
+.core{border-radius:18px;padding:16px 18px;margin-bottom:14px;background:linear-gradient(var(--card),var(--card)) padding-box,var(--ring) border-box;border:2px solid transparent}
+.core h4{margin:0 0 10px;font-size:15px}
+.core ul{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.core li{font-size:14px;font-weight:600;padding:6px 12px;border-radius:99px;background:var(--soft)}
+.btn.more{margin:14px auto 0;display:flex}
+
+.post .tag.priv{background:rgba(0,0,0,.5);color:#fde68a}
+
+.contact .otw{color:#fff;background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);margin-bottom:12px}
+.hire{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px;max-width:640px}
+.hire label{display:grid;gap:4px;font-size:13px;font-weight:600}
+.hire .full{grid-column:1/-1}
+.hire input,.hire select,.hire textarea{font:inherit;font-size:15px;color:#111;background:rgba(255,255,255,.94);border:0;border-radius:10px;padding:10px 12px;min-height:44px}
+.hire textarea{resize:vertical}
+.hire .btn.pri{min-height:46px;background:#111;color:#fff}
+.cta2{margin:0 0 16px}
+.cta2 .btn{background:rgba(255,255,255,.95);color:#111}
+@media(max-width:520px){.hire{grid-template-columns:1fr}}
+
+/* resume rows are now single download buttons */
+.rdoc{width:100%;font:inherit;text-align:left;background:none;cursor:pointer}
+.rdoc:disabled{opacity:.7;cursor:progress}
+.rdoc span{flex:1}
+.rdoc .rdl{width:40px;height:40px;border:0;border-radius:12px;background:var(--soft);font-style:normal;flex:none}
