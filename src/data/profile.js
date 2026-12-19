@@ -2,7 +2,7 @@ export const CONTACT = {
   email: 'jishnuprahladan@gmail.com',
   phone: '+91 77363 47872',
   tel: '+917736347872',
-  linkedin: 'https://www.linkedin.com/in/jishnuprahladan-11354a219',
+  linkedin: 'https://www.linkedin.com/in/jishnu-prahladan-11354a219',
   github: 'https://github.com/jishnuprahladan',
 };
 

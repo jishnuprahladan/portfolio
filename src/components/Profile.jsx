@@ -51,7 +51,7 @@ export function Profile() {
                 <b>Available:</b> {AVAILABILITY.roles} · {AVAILABILITY.location}
                 {AVAILABILITY.notice && <> · Notice: {AVAILABILITY.notice}</>}
               </p>
-              <p><a href={CONTACT.linkedin}>linkedin.com/in/jishnuprahladan</a></p>
+              <p><a href={CONTACT.linkedin}>linkedin.com/in/jishnu-prahladan</a></p>
             </div>
             <div className="acts">
               <a className="btn" href="#apps">View apps</a>
