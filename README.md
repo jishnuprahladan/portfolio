@@ -1,5 +1,9 @@
 # Jishnu Prahladan – Portfolio
 
+**Live site:** https://jishnuprahladan.vercel.app
+
+Every push to `main` deploys automatically on Vercel.
+
 Instagram-style developer portfolio built with **React 19 + Vite**, with 3D elements from
 **React Three Fiber** and **drei** (three.js).
 
